@@ -60,9 +60,6 @@ SOUL-Bakery/
 │   ├── product_menu.css
 │   └── subscribe.css
 │
-├── JS/
-│   └── [JavaScript files]
-│
 └── README.md
 ```
 
