@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Box | SOUL Bakery</title>
+    <link rel="stylesheet" href="/CSS/build_box.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="top_bar">
+            <a class="logo" href="/HTML/home.html">SOUL</a>
+
+            <div class="nav_links">
+                <a href="/HTML/home.html">Home</a>
+                <a href="/HTML/product_menu.html">Sweet Treats</a>
+                <a href="/HTML/build_box.html" class="active">Build Your Box</a>
+                <a href="/HTML/subscribe.html">Subscribe</a>
+                <a href="/HTML/cart.html" id="cart_link">🛍 Cart (0)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">A BOX FULL OF HAPPINESS</p>
+            <h1>Build Your Dream Box.</h1>
+            <p>Pick your favourite treats, mix your flavours, and make a box that's completely yours.</p>
+            <a href="#customizer" class="hero_button">Create my box</a>
+        </section>
+
+        <section class="intro" id="customizer">
+            <p class="eyebrow">MADE JUST THE WAY YOU LIKE IT</p>
+            <h2>First, choose your box size</h2>
+            <p>Then fill it with the treats you love.</p>
+        </section>
+
+        <section class="box_sizes">
+
+            <button class="size_option selected" data-size="4" data-price="45" type="button">
+                <span class="size_number">04</span>
+                <span class="size_name">Little Box</span>
+                <span class="size_price">QAR 45</span>
+            </button>
+
+            <button class="size_option" data-size="6" data-price="62" type="button">
+                <span class="size_number">06</span>
+                <span class="size_name">Classic Box</span>
+                <span class="size_price">QAR 62</span>
+            </button>
+
+            <button class="size_option" data-size="12" data-price="110" type="button">
+                <span class="size_number">12</span>
+                <span class="size_name">Party Box</span>
+                <span class="size_price">QAR 110</span>
+            </button>
+
+        </section>
+
+        <section class="builder_layout">
+
+            <div class="treats_section">
+
+                <div class="section_heading">
+                    <div>
+                        <p class="eyebrow">THE GOOD STUFF</p>
+                        <h2>Choose your treats</h2>
+                    </div>
+
+                    <p class="selection_count" id="selection_count">
+                        0 / 4 selected
+                    </p>
+                </div>
+
+                <div class="treats_grid">
+
+                    <article class="treat_card" data-name="Chocolate Cake" data-image="/images/p1.png">
+                        <img src="/images/p1.png" alt="Chocolate cake">
+
+                        <div class="treat_info">
+                            <h3>Chocolate Cake</h3>
+                            <p>Rich, soft and chocolatey.</p>
+
+                            <div class="treat_action">
+                                <span>QAR 8</span>
+
+                                <div class="quantity">
+                                    <button type="button" class="minus">−</button>
+                                    <span class="quantity_value">0</span>
+                                    <button type="button" class="plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="treat_card" data-name="Strawberry Bliss Cake" data-image="/images/p2.png">
+                        <img src="/images/p2.png" alt="Strawberry cake">
+
+                        <div class="treat_info">
+                            <h3>Strawberry Bliss</h3>
+                            <p>Sweet, fruity and creamy.</p>
+
+                            <div class="treat_action">
+                                <span>QAR 10</span>
+
+                                <div class="quantity">
+                                    <button type="button" class="minus">−</button>
+                                    <span class="quantity_value">0</span>
+                                    <button type="button" class="plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="treat_card" data-name="Classic Butter Croissant" data-image="/images/p5.png">
+                        <img src="/images/p5.png" alt="Butter croissant">
+
+                        <div class="treat_info">
+                            <h3>Butter Croissant</h3>
+                            <p>Golden, flaky perfection.</p>
+
+                            <div class="treat_action">
+                                <span>QAR 7</span>
+
+                                <div class="quantity">
+                                    <button type="button" class="minus">−</button>
+                                    <span class="quantity_value">0</span>
+                                    <button type="button" class="plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="treat_card" data-name="Chocolate Croissant" data-image="/images/p6.png">
+                        <img src="/images/p6.png" alt="Chocolate croissant">
+
+                        <div class="treat_info">
+                            <h3>Chocolate Croissant</h3>
+                            <p>A flaky bite with a cocoa heart.</p>
+
+                            <div class="treat_action">
+                                <span>QAR 10</span>
+
+                                <div class="quantity">
+                                    <button type="button" class="minus">−</button>
+                                    <span class="quantity_value">0</span>
+                                    <button type="button" class="plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="treat_card" data-name="Chocolate Dream Cupcake" data-image="/images/p8.png">
+                        <img src="/images/p8.png" alt="Chocolate cupcake">
+
+                        <div class="treat_info">
+                            <h3>Chocolate Cupcake</h3>
+                            <p>Small treat, big chocolate energy.</p>
+
+                            <div class="treat_action">
+                                <span>QAR 10</span>
+
+                                <div class="quantity">
+                                    <button type="button" class="minus">−</button>
+                                    <span class="quantity_value">0</span>
+                                    <button type="button" class="plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="treat_card" data-name="Chocolate Cookie" data-image="/images/p11.png">
+                        <img src="/images/p11.png" alt="Chocolate cookie">
+
+                        <div class="treat_info">
+                            <h3>Chocolate Cookie</h3>
+                            <p>Chewy, buttery and delicious.</p>
+
+                            <div class="treat_action">
+                                <span>QAR 10</span>
+
+                                <div class="quantity">
+                                    <button type="button" class="minus">−</button>
+                                    <span class="quantity_value">0</span>
+                                    <button type="button" class="plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <aside class="order_card">
+
+                <p class="eyebrow">YOUR CREATION</p>
+                <h2>Your box</h2>
+
+                <div class="box_preview">
+                    <span class="box_icon">✿</span>
+                    <strong>SOUL</strong>
+                    <span>BAKED WITH LOVE</span>
+                </div>
+
+                <div class="summary_line">
+                    <span>Box size</span>
+                    <strong id="summary_size">Little Box (4)</strong>
+                </div>
+
+                <div class="summary_line">
+                    <span>Selected treats</span>
+                    <strong id="summary_items">0 / 4</strong>
+                </div>
+
+                <div class="summary_line total_line">
+                    <span>Box price</span>
+                    <strong id="summary_price">QAR 45</strong>
+                </div>
+
+                <p class="helper_text" id="helper_text">
+                    Choose 4 treats to complete your box.
+                </p>
+
+                <button type="button" id="add_box" class="add_box_button" disabled>
+                    Add box to cart
+                </button>
+
+                <a href="/HTML/product_menu.html" class="back_link">
+                    Or browse all sweet treats
+                </a>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with love, served with SOUL.</p>
+        <span>© 2026 SOUL Bakery</span>
+    </footer>
+
+
+    <script>
+
+        let selectedSize = 4;
+        let boxPrice = 45;
+        let selectedTreats = {};
+
+        let sizeButtons = document.querySelectorAll(".size_option");
+        let treatCards = document.querySelectorAll(".treat_card");
+
+
+        function getSelectedCount() {
+
+            let count = 0;
+
+            for (let name in selectedTreats) {
+                count += selectedTreats[name].quantity;
+            }
+
+            return count;
+        }
+
+
+        function updateCartCount() {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let count = 0;
+
+            for (let i = 0; i < cart.length; i++) {
+                count += cart[i].quantity;
+            }
+
+            let cartLink = document.getElementById("cart_link");
+
+            if (cartLink) {
+                cartLink.textContent = "🛍 Cart (" + count + ")";
+            }
+        }
+
+
+        function updateSummary() {
+
+            let count = getSelectedCount();
+
+            document.getElementById("selection_count").textContent =
+                count + " / " + selectedSize + " selected";
+
+            document.getElementById("summary_size").textContent =
+                (selectedSize === 4 ? "Little Box" :
+                selectedSize === 6 ? "Classic Box" : "Party Box")
+                + " (" + selectedSize + ")";
+
+            document.getElementById("summary_items").textContent =
+                count + " / " + selectedSize;
+
+            document.getElementById("summary_price").textContent =
+                "QAR " + boxPrice;
+
+            let addButton = document.getElementById("add_box");
+            let helperText = document.getElementById("helper_text");
+
+            addButton.disabled = count !== selectedSize;
+
+            if (count < selectedSize) {
+
+                helperText.textContent =
+                    "Choose " + (selectedSize - count) +
+                    " more treat(s) to complete your box.";
+
+            } else {
+
+                helperText.textContent =
+                    "Your box is ready! Add it to your cart.";
+            }
+        }
+
+
+        sizeButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                selectedSize = Number(button.dataset.size);
+                boxPrice = Number(button.dataset.price);
+
+                sizeButtons.forEach(function(sizeButton) {
+                    sizeButton.classList.remove("selected");
+                });
+
+                button.classList.add("selected");
+
+                selectedTreats = {};
+
+                treatCards.forEach(function(card) {
+                    card.querySelector(".quantity_value").textContent = "0";
+                });
+
+                updateSummary();
+
+            });
+
+        });
+
+
+        treatCards.forEach(function(card) {
+
+            let name = card.dataset.name;
+            let image = card.dataset.image;
+
+            let plusButton = card.querySelector(".plus");
+            let minusButton = card.querySelector(".minus");
+            let quantityValue = card.querySelector(".quantity_value");
+
+
+            plusButton.addEventListener("click", function() {
+
+                if (getSelectedCount() >= selectedSize) {
+                    return;
+                }
+
+                if (!selectedTreats[name]) {
+
+                    selectedTreats[name] = {
+                        name: name,
+                        image: image,
+                        quantity: 0
+                    };
+
+                }
+
+                selectedTreats[name].quantity++;
+
+                quantityValue.textContent =
+                    selectedTreats[name].quantity;
+
+                updateSummary();
+
+            });
+
+
+            minusButton.addEventListener("click", function() {
+
+                if (selectedTreats[name] &&
+                    selectedTreats[name].quantity > 0) {
+
+                    selectedTreats[name].quantity--;
+
+                    quantityValue.textContent =
+                        selectedTreats[name].quantity;
+
+                    if (selectedTreats[name].quantity === 0) {
+                        delete selectedTreats[name];
+                    }
+
+                    updateSummary();
+                }
+
+            });
+
+        });
+
+
+        document.getElementById("add_box").addEventListener("click", function() {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let contents = [];
+
+            for (let name in selectedTreats) {
+                contents.push(
+                    selectedTreats[name].quantity + " x " + name
+                );
+            }
+
+            let boxName =
+                "Custom Box (" + selectedSize + " pieces): " +
+                contents.join(", ");
+
+            cart.push({
+
+                name: boxName,
+                image: "/images/p1.png",
+                price: boxPrice,
+                quantity: 1
+
+            });
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            updateCartCount();
+
+            alert("Your custom SOUL box has been added to your cart!");
+
+            selectedTreats = {};
+
+            treatCards.forEach(function(card) {
+                card.querySelector(".quantity_value").textContent = "0";
+            });
+
+            updateSummary();
+
+        });
+
+
+        updateCartCount();
+        updateSummary();
+
+    </script>
+
+</body>
+</html>

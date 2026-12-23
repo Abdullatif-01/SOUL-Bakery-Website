@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+
+    <link rel="stylesheet" href="/CSS/cart.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="top_bar">
+
+            <h1 class="logo"><em>Soul</em></h1>
+
+            <ul id="first_ul">
+                <li><a href="/HTML/home.html">Home</a></li>
+                <li><a href="/HTML/product_menu.html">Sweet Treats</a></li>
+                <a href="/HTML/build_box.html" class="active">Build Your Box</a>
+                <li><a href="/HTML/subscribe.html">Subscribe</a></li>
+            </ul>
+
+            <div id="cart">
+                <a id="cart_link" href="/HTML/cart.html">
+                    🛍 Cart (<span id="cart_count">0</span>)
+                </a>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section id="cart_section">
+
+            <h1> Your Shopping Cart </h1>
+
+            <p id="cart_intro">
+                Your favourite treats are just a step away!
+            </p>
+
+            <div id="cart_items">
+
+                <!-- Products will be displayed here using JavaScript -->
+
+            </div>
+
+            <div id="empty_cart">
+
+                <h2>Your cart is empty!</h2>
+
+                <p>Looks like you haven't added any delicious treats yet.</p>
+
+                <a href="/HTML/product_menu.html" id="shop_btn">
+                    Explore Sweet Treats
+                </a>
+
+            </div>
+
+
+            <div id="cart_summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary_row">
+                    <p>Subtotal</p>
+                    <p id="subtotal">0 QAR</p>
+                </div>
+
+                <div class="summary_row">
+                    <p>Delivery</p>
+                    <p>Free</p>
+                </div>
+
+                <hr>
+
+                <div class="summary_row total">
+                    <p>Total</p>
+                    <p id="total">0 QAR</p>
+                </div>
+
+                <button id="checkout_btn">
+                    Proceed to Checkout
+                </button>
+
+                <a href="/HTML/product_menu.html" id="continue_shopping">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer id="footer1">
+
+        <h3 id="foot_header">Made with love, served with SOUL.</h3>
+
+        <p id="foot_p1">
+            <em>© 2026 SOUL Bakery. All Rights Reserved.</em>
+        </p>
+
+    </footer>
+
+
+    <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function saveCart() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function updateCartCount() {
+        let count = 0;
+
+        for (let i = 0; i < cart.length; i++) {
+            count += cart[i].quantity;
+        }
+
+        let cartCount = document.getElementById("cart_count");
+
+        if (cartCount) {
+            cartCount.innerHTML = count;
+        }
+    }
+
+    function displayCart() {
+        let cartItems = document.getElementById("cart_items");
+        let emptyCart = document.getElementById("empty_cart");
+        let cartSummary = document.getElementById("cart_summary");
+        let subtotal = 0;
+
+        cartItems.innerHTML = "";
+
+        if (cart.length === 0) {
+            emptyCart.style.display = "block";
+            cartSummary.style.display = "none";
+            updateCartCount();
+            return;
+        }
+
+        emptyCart.style.display = "none";
+        cartSummary.style.display = "block";
+
+        for (let i = 0; i < cart.length; i++) {
+            let item = cart[i];
+            let itemTotal = item.price * item.quantity;
+
+            subtotal += itemTotal;
+
+            cartItems.innerHTML += `
+                <div class="cart_item">
+                    <img src="${item.image}" alt="${item.name}">
+
+                    <div class="item_details">
+                        <h3>${item.name}</h3>
+                        <p>QAR ${item.price.toFixed(2)}</p>
+
+                        <div class="quantity_controls">
+                            <button onclick="changeQuantity(${i}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQuantity(${i}, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="item_total">
+                        <p>QAR ${itemTotal.toFixed(2)}</p>
+                        <button onclick="removeItem(${i})">Remove</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.getElementById("subtotal").innerHTML =
+            "QAR " + subtotal.toFixed(2);
+
+        document.getElementById("total").innerHTML =
+            "QAR " + subtotal.toFixed(2);
+
+        updateCartCount();
+    }
+
+    function changeQuantity(index, amount) {
+        cart[index].quantity += amount;
+
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+
+        saveCart();
+        displayCart();
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+
+        saveCart();
+        displayCart();
+    }
+
+    updateCartCount();
+    displayCart();
+</script>
+
+</body>
+
+</html>

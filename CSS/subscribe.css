@@ -1,0 +1,423 @@
+html {
+    background-color: beige;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+header {
+    background-color: #2B1A12;
+    color: #f5e9dc;
+    padding: 30px 30px 60px;
+}
+
+.top_bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.logo {
+    margin: 0;
+    font-size: 2.8rem;
+    font-weight: 500;
+}
+
+#first_ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+#first_ul a {
+    text-decoration: none;
+    color: #f5e9dc;
+}
+
+#cart {
+    justify-self: end;
+    border: 1.5px solid #f5e9dc;
+    border-radius: 40px;
+}
+
+#cart a {
+    padding: 14px 24px;
+    text-decoration: none;
+    color: #f5e9dc;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+
+
+form {
+    background-color: white;
+    padding: 80px;
+    width: 500px;
+    height: 600px;
+    margin: auto;
+    margin-top: 80px;
+    border:2px solid #2B1A12;
+    border-radius: 17px;
+    margin-bottom: 80px;
+}
+
+#f_name , #l_name , #u_name , #pass , #c_pass ,
+#email , #c_email , #phone , #dob ,
+#age , #sub {
+
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+}
+
+#submition {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#Subscribtion {
+    padding: 15px;
+    background-color:#f5e9dc;
+    border: 2px solid #2B1A12;
+    border-radius: 30px;
+}
+
+/* -------------------------------------------------------------- */
+
+#footer1 {
+    background-color: #2B1A12;
+    padding-bottom: 20px;
+    margin-bottom: 0px;
+}
+
+
+#foot_header {
+    text-align: center;
+    color: beige;
+    padding-top: 10px;
+}
+
+
+#foot_p1 {
+    text-align: center;
+    color: beige;
+    padding-top: 0px;
+    margin-top: 0;
+    font-size: smaller;
+    background-color: rgba(111, 78, 55, 0.5);
+}
+
+/* --------------------------Animations from ChatGPT---------------------------- */
+
+
+/* ---------------- ANIMATIONS ---------------- */
+
+/* Page entrance animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+form {
+    animation: fadeIn 1s ease;
+}
+
+
+/* Header animation */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    animation: slideDown 0.8s ease;
+}
+
+
+/* Input animations */
+input:not([type="checkbox"]):not([type="submit"]) {
+    transition: all 0.3s ease;
+}
+
+input:not([type="checkbox"]):not([type="submit"]):focus {
+    outline: none;
+    border: 2px solid #B5C99A;
+    transform: scale(1.02);
+    box-shadow: 0 0 8px rgba(181, 201, 154, 0.4);
+}
+
+
+/* Subscribe button animation */
+#Subscribtion {
+    transition: all 0.3s ease;
+}
+
+#Subscribtion:hover {
+    background-color: #879B6B;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+#Subscribtion:active {
+    transform: scale(0.96);
+}
+
+
+/* Navigation animations */
+#first_ul a {
+    transition: color 0.3s ease;
+}
+
+
+/* Footer animation */
+#footer1 {
+    animation: fadeIn 1.2s ease;
+}
+
+
+/* Checkbox animation */
+#sub_inp {
+    cursor: pointer;
+    accent-color: #879B6B;
+    transition: transform 0.3s ease;
+}
+
+#sub_inp:hover {
+    transform: scale(1.15);
+}
+
+
+/* Navigation underline animation */
+
+#first_ul a {
+    position: relative;
+    text-decoration: none;
+}
+
+#first_ul a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #D8C3A5;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.4s ease;
+}
+
+#first_ul a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - SUBSCRIBE PAGE
+========================================= */
+
+/* Tablets */
+@media screen and (max-width: 1024px) {
+
+    header {
+        padding: 25px;
+    }
+
+    form {
+        width: 75%;
+        height: auto;
+        padding: 45px;
+        margin-top: 50px;
+        margin-bottom: 50px;
+        box-sizing: border-box;
+    }
+
+    form input:not([type="checkbox"]):not([type="submit"]) {
+        max-width: 100%;
+        min-width: 0;
+    }
+}
+
+
+/* Phones and smaller tablets */
+@media screen and (max-width: 767px) {
+
+    /* Navigation */
+    header {
+        padding: 20px;
+    }
+
+    .top_bar {
+        grid-template-columns: 1fr auto;
+        row-gap: 20px;
+    }
+
+    .logo {
+        font-size: 2.2rem;
+    }
+
+    #first_ul {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    #cart {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #cart a {
+        padding: 10px 15px;
+    }
+
+    /* Subscription form */
+    form {
+        width: 90%;
+        height: auto;
+        padding: 30px 25px;
+        margin: 35px auto;
+        box-sizing: border-box;
+    }
+
+    #f_name,
+    #l_name,
+    #u_name,
+    #pass,
+    #c_pass,
+    #email,
+    #c_email,
+    #phone,
+    #dob,
+    #age,
+    #sub {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    form label {
+        font-size: 0.95rem;
+    }
+
+    form input:not([type="checkbox"]):not([type="submit"]) {
+        width: 100%;
+        min-width: 0;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    #sub {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+
+    #submition {
+        margin-top: 25px;
+    }
+
+    #Subscribtion {
+        width: 100%;
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    /* Footer */
+    #foot_header {
+        font-size: 1rem;
+    }
+
+    #foot_p1 {
+        font-size: 0.75rem;
+    }
+}
+
+
+/* Small phones */
+@media screen and (max-width: 480px) {
+
+    .top_bar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    #cart {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: center;
+    }
+
+    #first_ul {
+        grid-column: 1;
+        grid-row: 3;
+        gap: 18px;
+        font-size: 0.9rem;
+    }
+
+    form {
+        width: 94%;
+        padding: 25px 18px;
+        margin: 25px auto;
+    }
+
+    form label {
+        font-size: 0.9rem;
+    }
+
+    #Subscribtion {
+        padding: 13px;
+    }
+
+}
+/* Navigation hover animation */
+#first_ul a,
+.nav_links a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+#first_ul a::after,
+.nav_links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -7px;
+    left: 0;
+    background-color: #D8B99C;
+    transition: width 0.3s ease;
+}
+
+#first_ul a:hover::after,
+.nav_links a:hover::after {
+    width: 100%;
+}
+
+#first_ul a:hover,
+.nav_links a:hover {
+    color: #D8B99C;
+}

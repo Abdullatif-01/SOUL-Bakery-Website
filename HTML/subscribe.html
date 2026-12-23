@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribtion</title>
+    <link rel="stylesheet" href="/CSS/subscribe.css">
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="top_bar">
+            <h1 class="logo"><em>Soul</em></h1>
+
+            <ul id="first_ul">
+                <li><a href="/HTML/home.html">Home</a></li>
+                <li><a href="/HTML/product_menu.html">Sweet Treats</a></li>
+                <a href="/HTML/build_box.html" class="active">Build Your Box</a>
+                <li><a href="/HTML/subscribe.html">Subscribe</a></li>
+            </ul>
+
+            <div id="cart">
+                <a id="cart_link" href="/HTML/cart.html">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Cart (0)
+                </a>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ---------------------------------------------------------- -->
+
+    <form action="https://sit.udst.edu.qa/processform.php" method="POST">
+
+        <div id="f_name">
+            <label>First Name<span>*</span></label>
+            <input id="n_inp" name="first_name" type="text" placeholder="Enter your first name" onblur="v_fname()">
+            <span id="error_1"></span>
+        </div>
+
+        <br>
+
+        <div id="l_name">
+            <label>Last Name<span>*</span></label>
+            <input id="ln_inp" name="last_name" type="text" placeholder="Enter your last name" onblur="v_lname()">
+            <span id="error_2"></span>
+
+        </div>
+
+        <br>
+
+        <div id="u_name">
+            <label>Username</label>
+            <input id="uname_inp" name="username" type="text" placeholder="Enter your last name" onblur="v_uname()">
+            <span id="error_3"></span>
+
+        </div>
+
+        <br>
+        <div id="pass">
+            <label>Create Password<span>*</span></label>
+            <input id="p_inp" name="password" type="password" placeholder="Create a password" onblur="v_pass()">
+            <span id="error_4"></span>
+
+        </div>
+
+        <br>
+
+        <div id="c_pass">
+            <label>Confirm Password<span>*</span></label>
+            <input id="c_pass_inp" name="passsword_confirmation" type="password" placeholder="Confirm your password"
+                onblur="v_confirm_pass()">
+            <span id="error_5"></span>
+
+        </div>
+
+        <br>
+
+        <div id="email">
+            <label>Email Address<span>*</span></label>
+            <input id="e_inp" name="email" type="email" placeholder="Enter your email address" onblur="v_email()">
+            <span id="error_6"></span>
+
+        </div>
+
+        <br>
+
+        <div id="c_email">
+            <label>Confirm Email Address<span>*</span></label>
+            <input id="c_email_inp nameemail_confirmation" type="email" placeholder="Confirm your email address"
+                onblur="v_confirm_email()">
+            <span id="error_7"></span>
+
+        </div>
+
+        <br>
+
+        <div id="phone">
+            <label>Phone Number</label>
+            <input id="ph_inp" name="phone" type="tel" value="+974 " onblur="v_phone()">
+            <span id="error_8"></span>
+
+        </div>
+
+        <br>
+
+        <div id="dob">
+            <label>Date Of Birth</label>
+            <input id="dob_inp" name="DOB" type="date" placeholder="Select your date of birth" onblur="v_dob()">
+            <span id="error_9"></span>
+
+        </div>
+
+        <br>
+
+        <div id="age">
+            <label>Age</label>
+            <input id="a_inp" name="age" type="number" placeholder="Enter your age" onblur="v_age()">
+            <span id="error_10"></span>
+
+        </div>
+
+        <br>
+
+        <div id="sub">
+            <label>I agree to subscribe to the website</label>
+            <input id="sub_inp" type="checkbox" onblur="v_sub()">
+            <span id="error_11"></span>
+
+        </div>
+
+        <div id="submition">
+            <input id="Subscribtion" type="submit" value="Subscribe" onclick="return validate()">
+        </div>
+
+    </form>
+
+    <footer id="footer1">
+
+        <h3 id="foot_header">Made with love, served with SOUL.</h3>
+        <p id="foot_p1"><em>© 2026 SOUL Bakery. All Rights Reserved.</em></p>
+
+    </footer>
+
+    <!-- ---------------------------------------------------------- -->
+
+    <script>
+
+        function validate() {
+
+            if (v_fname() && v_lname() && v_uname() && v_pass()
+                && v_confirm_pass() && v_email() && v_confirm_email() &&
+                v_phone() && v_dob() && v_age() && v_sub()) {
+                return true
+            } else {
+                return false
+            }
+        }
+
+        function v_fname() {
+
+            let name = document.getElementById("n_inp")
+            let error = document.getElementById("error_1")
+
+            if (name.value == "" || !isNaN(name.value)) {
+
+                error.innerHTML = "Please enter a valid first name"
+                error.style.color = "red"
+                name.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            name.style.border = ""
+
+            return true
+        }
+
+
+        function v_lname() {
+
+            let l_name = document.getElementById("ln_inp")
+            let error = document.getElementById("error_2")
+
+            if (l_name.value == "" || !isNaN(l_name.value)) {
+
+                error.innerHTML = "Please enter a valid last name"
+                error.style.color = "red"
+                l_name.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            l_name.style.border = ""
+
+            return true
+        }
+
+
+        function v_uname() {
+
+            let u_name = document.getElementById("uname_inp")
+            let error = document.getElementById("error_3")
+
+            if (u_name.value == "") {
+
+                error.innerHTML = "Please enter a username"
+                error.style.color = "red"
+                u_name.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            u_name.style.border = ""
+
+            return true
+
+        }
+
+
+
+
+        function v_pass() {
+
+            let password = document.getElementById("p_inp")
+            let error = document.getElementById("error_4")
+
+            if (password.value == "") {
+
+                error.innerHTML = "Please enter a passsword"
+                error.style.color = "red"
+                password.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            password.style.border = ""
+
+            return true
+        }
+
+
+        function v_confirm_pass() {
+
+            let c_password = document.getElementById("c_pass_inp")
+            let password = document.getElementById("p_inp")
+            let error = document.getElementById("error_5")
+
+            if (c_password.value != password.value) {
+
+                error.innerHTML = "Passwords do not match"
+                error.style.color = "red"
+                c_password.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            c_password.style.border = ""
+
+            return true
+        }
+
+
+
+        function v_email() {
+
+            let email = document.getElementById("e_inp")
+            let error = document.getElementById("error_6")
+
+            if (email.value == "" || !email.value.includes("@") || !email.value.includes(".com")) {
+
+                error.innerHTML = "Please enter a valid email"
+                error.style.color = "red"
+                email.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            email.style.border = ""
+
+            return true
+        }
+
+
+        function v_confirm_email() {
+
+            let c_email = document.getElementById("c_email_inp")
+            let email = document.getElementById("e_inp")
+            let error = document.getElementById("error_7")
+
+            if (c_email.value != email.value) {
+
+                error.innerHTML = "Emails do not match"
+                error.style.color = "red"
+                c_email.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            c_email.style.border = ""
+
+            return true
+
+        }
+
+        function v_phone() {
+
+            let phone = document.getElementById("ph_inp")
+            let error = document.getElementById("error_8")
+            let number = phone.value.substring(5)
+
+            if (number == "" || isNaN(number) || number.length != 8) {
+
+                error.innerHTML = "Please enter a valid phone"
+                error.style.color = "red"
+                phone.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            phone.style.border = ""
+
+            return true
+        }
+
+
+        function v_dob() {
+
+            let dob = document.getElementById("dob_inp")
+            let error = document.getElementById("error_9")
+
+            if (dob.value == "") {
+
+                error.innerHTML = "Please select your date of birth"
+                error.style.color = "red"
+                dob.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            dob.style.border = ""
+
+            return true
+        }
+
+
+        function v_age() {
+
+            let age = document.getElementById("a_inp")
+            let error = document.getElementById("error_10")
+
+            if (age.value == "" || age.value <= 0 || age.value > 120) {
+
+                error.innerHTML = "Please enter a valid age"
+                error.style.color = "red"
+                age.style.border = "2px solid red"
+                return false
+            }
+
+            error.innerHTML = ""
+            age.style.border = ""
+
+            return true
+        }
+
+
+        function v_sub() {
+
+            let sub = document.getElementById("sub_inp")
+            let error = document.getElementById("error_11")
+
+            if (!sub.checked) {
+
+                error.innerHTML = "Please agree to subscribe to the newsletter"
+                error.style.color = "red"
+                return false
+            }
+
+            error.innerHTML = ""
+
+            return true
+        }
+
+
+    </script>
+
+</body>
+
+</html>
